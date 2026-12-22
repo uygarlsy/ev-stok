@@ -2,199 +2,198 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ev Stok Takibi</title>
+<meta name="theme-color" content="#F7F6F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ev Stok">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F7F6F2;color:#1C1C1A;min-height:100vh}
-.app{max-width:780px;margin:0 auto;padding:1.5rem 1rem}
+html,body{background:#F7F6F2}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1C1C1A;min-height:100vh}
+button{font-family:inherit}
+.app{max-width:780px;margin:0 auto;padding:calc(1rem + env(safe-area-inset-top)) 0.75rem calc(1rem + env(safe-area-inset-bottom))}
 
-.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem}
-.header-text h1{font-size:20px;font-weight:600;color:#1C1C1A;letter-spacing:-0.01em}
-.header-text p{font-size:13px;color:#888780;margin-top:3px}
-.add-btn{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;border:none;background:#1C1C1A;color:#F7F6F2;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.add-btn:hover{background:#3a3a36}
-
-.scard.warn .num{color:#854F0B}
-.scard.danger .num{color:#A32D2D}
-
-.tabs{display:flex;gap:6px;margin-bottom:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-.tabs::-webkit-scrollbar{display:none}
-.tab{padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A}
-.tab.active{background:#1C1C1A;color:#F7F6F2;border-color:transparent}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:7px;margin-bottom:2rem;width:100%}
-.card{background:#fff;border:1px solid #E8E7E2;border-radius:12px;padding:0.75rem;cursor:pointer;transition:border-color 0.15s}
-.card{min-width:0;overflow:hidden}
-.card:hover{border-color:#B4B2A9}
-.card-emoji{font-size:18px;margin-bottom:5px}
-.card-name{font-size:12px;font-weight:600;color:#1C1C1A;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-cat{font-size:10px;color:#888780;margin-bottom:6px}
-
-.card-qty-bar{margin:5px 0 3px}
-.qty-bar-bg{height:4px;background:#F1EFE8;border-radius:3px;overflow:hidden;margin-top:3px}
-.qty-bar-fill{height:100%;border-radius:3px;transition:width 0.3s}
-
-.card-stats{font-size:10px;color:#888780;margin-top:4px}
-.card-stats span{color:#1C1C1A;font-weight:500}
-
-.badge{display:inline-block;font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;margin-bottom:4px;letter-spacing:0.02em}
-.badge-ok{background:#EAF3DE;color:#3B6D11}
-.badge-warn{background:#FAEEDA;color:#854F0B}
-.badge-danger{background:#FCEBEB;color:#A32D2D}
-.badge-nodata{background:#F1EFE8;color:#5F5E5A}
-
-.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:#B4B2A9;font-size:14px}
-.empty-icon{font-size:40px;margin-bottom:12px}
-
+/* Üst bölüm */
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.header h1{font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.header p{font-size:13px;color:#888780;margin-top:3px}
+.link{background:none;border:none;color:#888780;font-size:13px;text-decoration:underline;cursor:pointer;margin-left:6px}
+.add-btn{padding:9px 16px;border-radius:10px;border:none;background:#1C1C1A;color:#F7F6F2;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#B4B2A9}
 .sync-dot.ok{background:#3B6D11}
 .sync-dot.err{background:#A32D2D}
 .sync-dot.loading{background:#854F0B;animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;backdrop-filter:blur(2px)}
-.modal{background:#fff;border-radius:16px;border:1px solid #E8E7E2;width:100%;max-width:420px;padding:1.5rem;display:flex;flex-direction:column;max-height:calc(100vh - 2rem);overflow:hidden}
-.modal-body{flex:1;overflow-y:auto;overflow-x:hidden}
-.modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem}
-.modal-header h2{font-size:16px;font-weight:600;color:#1C1C1A}
-.close-btn{background:none;border:none;font-size:22px;color:#888780;cursor:pointer;line-height:1;padding:0 2px}
-.close-btn:hover{color:#1C1C1A}
+/* Özet çubuğu */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.stats{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #E8E7E2;border-radius:10px;padding:7px 14px}
+.stat{display:flex;gap:4px;align-items:baseline}
+.stat b{font-size:18px;font-weight:600}
+.stat span{font-size:11px;color:#888780}
+.stat.warn b{color:#854F0B}
+.stat.danger b{color:#A32D2D}
+.sep{width:1px;height:16px;background:#E8E7E2;flex-shrink:0}
+.view-btn{background:#fff;border:1px solid #E8E7E2;border-radius:10px;cursor:pointer;font-size:18px;padding:6px 12px;color:#888780;flex-shrink:0}
 
-.form-group{margin-bottom:0.85rem}
-.form-group label{font-size:12px;font-weight:500;color:#5F5E5A;display:block;margin-bottom:5px}
-.form-group input,.form-group select{width:100%;padding:9px 12px;font-size:14px;border:1px solid #D3D1C7;border-radius:9px;background:#fff;color:#1C1C1A;outline:none}
-.form-group input:focus,.form-group select:focus{border-color:#888780}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Filtreler */
+.scroll-row{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll-row::-webkit-scrollbar{display:none}
+.tabs{margin-bottom:.5rem}
+.cats{margin-bottom:1rem}
+.tab,.chip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A;white-space:nowrap}
+.chip{padding:5px 12px;font-size:12px}
+.tab.active{background:#1C1C1A;color:#F7F6F2;border-color:transparent}
+.chip.active{background:#F7F6F2;border-color:#888780;color:#1C1C1A;font-weight:500}
 
-.modal-actions{display:flex;gap:8px;margin-top:1.25rem}
+/* Kart görünümü */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:7px;margin-bottom:2rem}
+.card{min-width:0;overflow:hidden;background:#fff;border:1px solid #E8E7E2;border-radius:12px;padding:.75rem;cursor:pointer}
+.card:active{border-color:#B4B2A9}
+.card-emoji{font-size:18px;margin-bottom:5px}
+.card-name{font-size:12px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-cat{font-size:10px;color:#888780;margin-bottom:6px}
+.badge{display:inline-block;font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;margin-bottom:6px;letter-spacing:.02em}
+.badge-ok{background:#EAF3DE;color:#3B6D11}
+.badge-warn{background:#FAEEDA;color:#854F0B}
+.badge-danger{background:#FCEBEB;color:#A32D2D}
+.badge-nodata{background:#F1EFE8;color:#5F5E5A}
+.qty-row{display:flex;justify-content:space-between;gap:4px;font-size:12px;margin-top:5px}
+.qty-row span{color:#888780}
+.qty-row b{font-weight:600}
+.bar-bg{height:4px;background:#F1EFE8;border-radius:3px;overflow:hidden;margin-top:3px}
+.bar-fill{height:100%;border-radius:3px}
+.card-stats{font-size:10px;color:#888780;margin-top:4px}
+.card-stats b{color:#1C1C1A;font-weight:500}
+
+/* Liste görünümü */
+.grid.list{display:flex;flex-direction:column;gap:5px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:1px solid #E8E7E2;border-radius:10px;cursor:pointer}
+.row .emoji{font-size:18px;flex-shrink:0}
+.row .name{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .stock{font-size:12px;font-weight:600;white-space:nowrap}
+.row .when{font-size:11px;color:#888780;white-space:nowrap}
+.row .dot{font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px}
+
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:#B4B2A9;font-size:14px}
+.empty .big{font-size:40px;margin-bottom:12px}
+
+/* Pencere */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem;backdrop-filter:blur(2px)}
+.modal{background:#fff;border-radius:16px;border:1px solid #E8E7E2;width:100%;max-width:420px;padding:1.25rem;display:flex;flex-direction:column;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:hidden}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.75rem}
+.modal-head h2{font-size:16px;font-weight:600}
+.modal-head .sub{font-size:12px;color:#888780}
+.x{background:none;border:none;font-size:22px;color:#888780;cursor:pointer;line-height:1;padding:0 2px}
+.modal-body{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.actions{display:flex;gap:8px;margin-top:1rem;padding-top:.75rem;border-top:1px solid #E8E7E2;flex-shrink:0}
 .btn{padding:9px 18px;font-size:13px;font-weight:500;border-radius:9px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A}
-.btn:hover{background:#F7F6F2}
 .btn.primary{background:#1C1C1A;color:#fff;border-color:transparent;flex:1}
-.btn.primary:hover{background:#3a3a36}
 .btn.danger{color:#A32D2D;border-color:#F7C1C1}
-.btn.danger:hover{background:#FCEBEB}
 
-.info-box{background:#F7F6F2;border-radius:10px;padding:0.6rem 0.85rem;margin-bottom:0.6rem;font-size:12px}
-.info-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
-.info-row:not(:last-child){border-bottom:1px solid #E8E7E2}
-.info-row .lbl{color:#888780}
-.info-row .val{font-weight:500;color:#1C1C1A}
+.field{margin-bottom:.85rem}
+.field label{font-size:12px;font-weight:500;color:#5F5E5A;display:block;margin-bottom:5px}
+.field input,.field select{width:100%;padding:9px 12px;font-size:16px;border:1px solid #D3D1C7;border-radius:9px;background:#fff;color:#1C1C1A;outline:none}
+.field input:focus,.field select:focus{border-color:#888780}
+.hint{font-size:12px;color:#888780;margin-bottom:1rem}
+.box{background:#F7F6F2;border-radius:10px;padding:1rem;margin-bottom:.5rem}
+.box-title{font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:10px}
+.box-title i{font-style:normal;color:#B4B2A9;font-weight:400}
 
-.section-title{font-size:10px;font-weight:600;color:#B4B2A9;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem;margin-top:0.75rem}
+input[type="date"]{-webkit-appearance:none;appearance:none;min-width:0;width:100%}
 
-.record-area{background:#F7F6F2;border-radius:10px;padding:1rem;margin-top:0.75rem}
+.info{background:#F7F6F2;border-radius:10px;padding:.6rem .85rem;margin-bottom:.6rem;font-size:12px}
+.info div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.info div+div{border-top:1px solid #E8E7E2}
+.info span{color:#888780}
+.info b{font-weight:500}
 
-.log-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12px;border-bottom:1px solid #F1EFE8}
-.log-item:last-child{border-bottom:none}
-.log-date{color:#5F5E5A}
-.log-qty{font-weight:600;color:#1C1C1A}
-.log-del{color:#D3D1C7;cursor:pointer;padding:0 4px;font-size:16px;line-height:1}
-.log-del:hover{color:#A32D2D}
+.dtabs{display:flex;gap:6px;margin:.6rem 0 .5rem}
+.dtab{padding:5px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A;font-weight:500}
+.dtab.active{background:#1C1C1A;color:#fff;border-color:transparent}
+.panel{display:none}
+.panel.active{display:block}
 
-.purchase-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12px;border-bottom:1px solid #F1EFE8}
-.purchase-item:last-child{border-bottom:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.mini{background:#F7F6F2;border-radius:10px;padding:10px;min-width:0}
+.mini h4{font-size:10px;font-weight:600;letter-spacing:.05em;margin-bottom:8px}
+.mini label{display:block;font-size:10px;color:#5F5E5A;margin-bottom:3px}
+.mini input{width:100%;padding:5px 7px;border:1px solid #D3D1C7;border-radius:7px;background:#fff;color:#1C1C1A;outline:none;margin-bottom:6px}
+.mini input[type="date"]{font-size:12px}
+.mini input[type="number"]{font-size:16px}
+.mini button{width:100%;padding:7px;font-size:12px;font-weight:600;border:none;border-radius:7px;color:#fff;cursor:pointer;margin-top:2px}
 
-.detail-tabs{display:flex;gap:6px;margin-top:0.6rem;margin-bottom:0.5rem}
-.detail-tab{padding:5px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A;font-weight:500}
-.detail-tab.active{background:#1C1C1A;color:#fff;border-color:transparent}
-.detail-panel{display:none}
-.detail-panel.active{display:block}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12px;border-bottom:1px solid #F1EFE8}
+.hist:last-child{border-bottom:none}
+.hist .d{color:#5F5E5A}
+.hist .q{font-weight:600}
+.hist .del{color:#C9C7BE;cursor:pointer;padding:0 6px;font-size:18px;line-height:1}
+.none{font-size:12px;color:#B4B2A9;padding:8px 0}
+
+/* Giriş */
+.login{position:fixed;inset:0;background:#F7F6F2;display:none;align-items:center;justify-content:center;padding:1.5rem;z-index:200}
+.login-box{width:100%;max-width:340px;text-align:center}
+.login-box .logo{font-size:56px;margin-bottom:8px}
+.login-box h1{font-size:20px;font-weight:600;margin-bottom:1.25rem}
+.login-box input{width:100%;padding:11px 12px;font-size:16px;border:1px solid #D3D1C7;border-radius:10px;background:#fff;color:#1C1C1A;outline:none;margin-bottom:10px}
+.login-box .btn{width:100%;padding:11px;font-size:15px}
+#l-err{color:#A32D2D;font-size:13px;min-height:18px;margin-bottom:8px}
 
 @media(max-width:600px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .form-row{grid-template-columns:1fr}
-  .app{padding:1rem 0.75rem}
+  .field-row{display:block}
 }
-input[type="date"] {
-  -webkit-appearance: none;
-  appearance: none;
-  min-width: 0 !important;
-  width: 100% !important;
-}
-
-/* Liste görünümü */
-.grid.list-view {
-  display:flex;flex-direction:column;gap:5px;
-  grid-template-columns:unset;
-}
-.grid.list-view .card {
-  display:flex;align-items:center;gap:10px;
-  padding:9px 12px;border-radius:10px;
-}
-.grid.list-view .card-emoji { font-size:18px;margin:0;flex-shrink:0 }
-.grid.list-view .card-name  { font-size:13px;font-weight:600;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
-.grid.list-view .card-cat   { display:none }
-.grid.list-view .badge      { display:none }
-.grid.list-view .card-qty-bar { display:none }
-.grid.list-view .card-stats { display:none }
-.grid.list-view .list-meta  { display:flex;align-items:center;gap:8px;flex-shrink:0 }
-.grid.list-view .list-stock { font-size:12px;font-weight:600;color:#1C1C1A;white-space:nowrap }
-.grid.list-view .list-days  { font-size:11px;color:#888780;white-space:nowrap }
-.grid.list-view .list-badge { font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap }
-/* Normal görünümde liste meta gizli */
-.list-meta { display:none }
-
-/* Header inline stats */
-.scard-inline{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
-.num-inline{font-size:18px;font-weight:600;color:#1C1C1A}
-.scard-inline.warn .num-inline{color:#854F0B}
-.scard-inline.danger .num-inline{color:#A32D2D}
-.lbl-inline{font-size:11px;color:#888780}
-
-
-
-/* Kategori chip'leri */
-.cat-filters{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-.cat-filters::-webkit-scrollbar{display:none}
-.cat-chip{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #D3D1C7;background:#fff;color:#5F5E5A;white-space:nowrap}
-.cat-chip.active{background:#F7F6F2;border-color:#888780;color:#1C1C1A;font-weight:500}
-
-
 </style>
 </head>
 <body>
-<div class="app">
+
+<div class="login" id="login">
+  <form class="login-box" id="login-form">
+    <div class="logo">🧺</div>
+    <h1>Ev Stok Takibi</h1>
+    <input id="l-email" type="email" autocomplete="username" placeholder="E-posta" required>
+    <input id="l-pass" type="password" autocomplete="current-password" placeholder="Şifre" required>
+    <div id="l-err"></div>
+    <button class="btn primary" id="l-btn" type="submit">Giriş yap</button>
+  </form>
+</div>
+
+<div class="app" id="app" style="display:none">
   <div class="header">
-    <div class="header-text">
+    <div>
       <h1>🏠 Ev Stok Takibi</h1>
-      <p><span class="sync-dot loading" id="sync-dot"></span><span id="sync-text">Bağlanıyor...</span></p>
+      <p><span class="sync-dot loading" id="sync-dot"></span><span id="sync-text">Bağlanıyor...</span><button class="link" id="signout">Çıkış</button></p>
     </div>
-    <button class="add-btn" onclick="openAdd()">＋ Ürün Ekle</button>
-  </div>
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
-    <div style="flex:1;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E8E7E2;border-radius:10px;padding:7px 14px;gap:8px">
-      <div style="display:flex;gap:4px;align-items:baseline"><span class="num-inline" id="s-total">—</span><span class="lbl-inline">ürün</span></div>
-      <div style="width:1px;background:#E8E7E2;height:16px;flex-shrink:0"></div>
-      <div style="display:flex;gap:4px;align-items:baseline"><span class="num-inline" style="color:#854F0B" id="s-warn">—</span><span class="lbl-inline">yakında</span></div>
-      <div style="width:1px;background:#E8E7E2;height:16px;flex-shrink:0"></div>
-      <div style="display:flex;gap:4px;align-items:baseline"><span class="num-inline" style="color:#A32D2D" id="s-out">—</span><span class="lbl-inline">bitti</span></div>
-    </div>
-    <button onclick="toggleListView(this)" id="view-btn" style="background:#fff;border:1px solid #E8E7E2;border-radius:10px;cursor:pointer;font-size:18px;padding:6px 12px;color:#888780;white-space:nowrap;flex-shrink:0" title="Görünümü değiştir">⊞</button>
+    <button class="add-btn" id="add-btn">＋ Ürün Ekle</button>
   </div>
 
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0.75rem;overflow:hidden">
-    <div class="tabs" style="flex:1;min-width:0">
-      <button class="tab active" onclick="setTab('all',this)">Tümü</button>
-      <button class="tab" onclick="setTab('danger',this)">⚠ Bitti</button>
-      <button class="tab" onclick="setTab('warn',this)">⚡ Yakında Bitecek</button>
-      <button class="tab" onclick="setTab('ok',this)">✓ Yeterli</button>
+  <div class="bar">
+    <div class="stats">
+      <div class="stat"><b id="s-total">—</b><span>ürün</span></div>
+      <div class="sep"></div>
+      <div class="stat warn"><b id="s-warn">—</b><span>yakında</span></div>
+      <div class="sep"></div>
+      <div class="stat danger"><b id="s-out">—</b><span>bitti</span></div>
     </div>
-
+    <button class="view-btn" id="view-btn" title="Görünümü değiştir">⊞</button>
   </div>
-  <div class="cat-filters" id="cat-filters"></div>
 
-  <div class="grid" id="product-grid">
-    <div class="empty" style="grid-column:1/-1"><div class="empty-icon">⏳</div>Yükleniyor...</div>
-  </div>
+  <div class="scroll-row tabs" id="tabs"></div>
+  <div class="scroll-row cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
 </div>
 
-<div class="modal-bg" id="modal-bg" style="display:none">
-  <div class="modal" id="modal-content"></div>
-</div>
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-database-compat.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 firebase.initializeApp({
   apiKey: "AIzaSyA3JzApShar7jjR13j_z69-E7njxfID6ew",
@@ -205,543 +204,395 @@ firebase.initializeApp({
   messagingSenderId: "462947130561",
   appId: "1:462947130561:web:96e2a97c72159cc155c840"
 });
+const auth = firebase.auth();
 const db = firebase.database();
-const ref = db.ref('products2'); // yeni model, temiz başlangıç
+const ROOT = 'products2';
 
-let products = {};
-let currentTab = 'all';
-
-function sync(state, text) {
-  document.getElementById('sync-dot').className = 'sync-dot ' + state;
-  document.getElementById('sync-text').textContent = text;
-}
-
-ref.on('value', snap => {
-  products = snap.val() || {};
-  sync('ok', 'Senkronize');
-  renderCatFilters();
-  renderGrid();
-}, () => sync('err', 'Bağlantı hatası'));
-
-// ── Sabitler ──────────────────────────────────────────────────
+// ── Sabitler ─────────────────────────────────────────────────
 const CATS = {
-  'Yiyecek & İçecek':'🧺','Temizlik':'🧹',
-  'Mutfak':'🍳','Kişisel Bakım':'🧴','Kağıt Ürünleri':'🧻','Diğer':'📦'
+  'Yiyecek & İçecek': '🧺', 'Temizlik': '🧹', 'Mutfak': '🍳',
+  'Kişisel Bakım': '🧴', 'Kağıt Ürünleri': '🧻', 'Diğer': '📦'
 };
 const UNITS = ['adet', 'kg', 'L'];
+const TABS = [['all', 'Tümü'], ['danger', '⚠ Bitti'], ['warn', '⚡ Yakında Bitecek'], ['ok', '✓ Yeterli']];
 
-// ── Yardımcılar ───────────────────────────────────────────────
-function today() { return new Date().toISOString().split('T')[0]; }
-function uid()   { return ref.push().key; }
+// ── Durum ────────────────────────────────────────────────────
+let products = {};
+let tab = 'all', cat = 'all';
+let listView = false;
+try { listView = localStorage.getItem('evstok_view') === 'list'; } catch (e) {}
+let listening = false;
 
-function parseNum(v) {
-  if (!v && v !== 0) return null;
-  const n = parseFloat(String(v).replace(',', '.'));
-  return isNaN(n) ? null : n;
+const $ = id => document.getElementById(id);
+
+// ── Yardımcılar ──────────────────────────────────────────────
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const daysBetween = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const fmtDate = s => { if (!s) return '—'; const [y, m, d] = s.split('-'); return d + '.' + m + '.' + y; };
+const round2 = n => Math.round(n * 100) / 100;
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; };
+const trLower = s => s.trim().toLocaleLowerCase('tr');
+const newKey = () => db.ref(ROOT).push().key;
+
+function sync(state, text) {
+  $('sync-dot').className = 'sync-dot ' + state;
+  $('sync-text').textContent = text;
 }
 
-function formatDate(d) {
-  if (!d) return '—';
-  const [y, m, day] = d.split('-');
-  return `${day}.${m}.${y}`;
+// ── Hesaplama ────────────────────────────────────────────────
+const sum = o => o ? Object.values(o).reduce((s, x) => s + (Number(x.qty) || 0), 0) : 0;
+const stockOf = p => Math.max(0, round2(sum(p.purchases) - sum(p.consumption)));
+
+// Günlük tüketim hızı: toplam tüketim / ilk alımdan bugüne geçen gün
+function rateOf(p) {
+  const buys = Object.values(p.purchases || {});
+  if (!buys.length || !p.consumption) return null;
+  const used = sum(p.consumption);
+  const start = buys.map(b => b.date).sort()[0];
+  const days = daysBetween(start, today());
+  if (used <= 0 || days < 1) return null;
+  return used / days;
 }
 
-function daysBetween(a, b) {
-  return Math.round((new Date(b) - new Date(a)) / 86400000);
+function infoOf(p) {
+  const stock = stockOf(p);
+  const rate = rateOf(p);
+  const daysLeft = rate ? Math.round(stock / rate) : null;
+  let status;
+  if (stock <= 0) status = 'danger';
+  else if (daysLeft === null) status = 'nodata';
+  else if (daysLeft <= 7) status = 'warn';
+  else status = 'ok';
+  return { stock, rate, daysLeft, status, end: daysLeft === null ? null : addDays(today(), daysLeft) };
 }
 
-// ── Hesaplama motoru ──────────────────────────────────────────
-// Her ürünün yapısı:
-//   purchases: { key: { date, qty } }   — alımlar
-//   consumption: { key: { date, qty } } — tüketimler
-//   unit, category, name
-
-// Stok hesabı: toplam alınan - toplam tüketilen
-function calcStock(p) {
-  const bought = p.purchases
-    ? Object.values(p.purchases).reduce((s, x) => s + (x.qty || 0), 0)
-    : 0;
-  const used = p.consumption
-    ? Object.values(p.consumption).reduce((s, x) => s + (x.qty || 0), 0)
-    : 0;
-  return Math.max(0, bought - used);
+const unitOf = p => p.unit || 'adet';
+const stockText = (p, i) => round2(i.stock) + ' ' + unitOf(p);
+const endText = i => i.status === 'danger' ? 'Bitti' : (i.end ? fmtDate(i.end) : '—');
+function rateText(p, i) {
+  if (!i.rate) return 'veri yok';
+  const u = unitOf(p);
+  return i.rate < 1 ? (Math.round(10 / i.rate) / 10) + ' günde 1 ' + u : (Math.round(i.rate * 100) / 100) + ' ' + u + '/gün';
 }
 
-// Günlük ortalama tüketim hızı (birim/gün) — tüketim kayıtlarından
-function calcDailyRate(p) {
-  if (!p.consumption) return null;
-  const logs = Object.values(p.consumption).sort((a, b) => a.date > b.date ? 1 : -1);
-  if (logs.length === 0) return null;
+const BADGES = {
+  ok: ['badge-ok', '✓ Yeterli'], warn: ['badge-warn', '⚡ Yakında Bitecek'],
+  danger: ['badge-danger', '⚠ Bitti / Eksik'], nodata: ['badge-nodata', '📊 Veri bekleniyor']
+};
+const badge = s => `<span class="badge ${BADGES[s][0]}">${BADGES[s][1]}</span>`;
+const DOTS = { ok: ['badge-ok', '✓'], warn: ['badge-warn', '⚡'], danger: ['badge-danger', '⚠'], nodata: ['badge-nodata', '?'] };
 
-  // İlk alım tarihi
-  const firstPurchase = p.purchases
-    ? Object.values(p.purchases).map(x => x.date).sort()[0]
-    : null;
-  if (!firstPurchase) return null;
+function barColor(p) { return p > .4 ? '#3B6D11' : p > .15 ? '#854F0B' : '#A32D2D'; }
 
-  const lastLog = logs[logs.length - 1].date;
-  const totalDays = daysBetween(firstPurchase, lastLog);
-  if (totalDays <= 0) return null;
-
-  const totalUsed = logs.reduce((s, x) => s + (x.qty || 0), 0);
-  return totalUsed / totalDays; // birim/gün
+// ── Listeleme ────────────────────────────────────────────────
+function renderFilters() {
+  $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab${k === tab ? ' active' : ''}" data-tab="${k}">${l}</button>`).join('');
+  $('cats').innerHTML = [['all', 'Tümü']].concat(Object.keys(CATS).map(c => [c, CATS[c] + ' ' + c]))
+    .map(([k, l]) => `<button class="chip${k === cat ? ' active' : ''}" data-cat="${esc(k)}">${esc(l)}</button>`).join('');
+  $('view-btn').textContent = listView ? '▦' : '⊞';
 }
 
-// Kalan gün tahmini
-function calcDaysLeft(p) {
-  const stock = calcStock(p);
-  const rate = calcDailyRate(p);
-  if (rate === null || rate <= 0) return null;
-  return Math.round(stock / rate);
-}
-
-// Tahmini bitiş tarihi
-function calcEndDate(p) {
-  const dl = calcDaysLeft(p);
-  if (dl === null) return null;
-  const d = new Date();
-  d.setDate(d.getDate() + dl);
-  return formatDate(d.toISOString().split('T')[0]);
-}
-
-function getStatus(p) {
-  const stock = calcStock(p);
-  if (stock <= 0) return 'danger';
-  const dl = calcDaysLeft(p);
-  if (dl === null) return 'nodata';
-  if (dl <= 7) return 'warn';
-  return 'ok';
-}
-
-// ── Kart render ───────────────────────────────────────────────
-function badgeHtml(status) {
-  return {
-    ok:     '<span class="badge badge-ok">✓ Yeterli</span>',
-    warn:   '<span class="badge badge-warn">⚡ Yakında Bitecek</span>',
-    danger: '<span class="badge badge-danger">⚠ Bitti / Eksik</span>',
-    nodata: '<span class="badge badge-nodata">📊 Veri bekleniyor</span>'
-  }[status] || '';
-}
-
-function barColor(pct) {
-  if (pct > 0.4) return '#3B6D11';
-  if (pct > 0.15) return '#854F0B';
-  return '#A32D2D';
-}
-
-function renderGrid() {
-  const grid = document.getElementById('product-grid');
-  let list = Object.entries(products).map(([id, p]) => ({ ...p, id }));
-
+function render() {
+  let list = Object.entries(products).map(([id, p]) => ({ p, id, i: infoOf(p) }));
+  const all = list;
   const order = { danger: 0, warn: 1, nodata: 2, ok: 3 };
-  list.sort((a, b) => (order[getStatus(a)] || 0) - (order[getStatus(b)] || 0));
+  list.sort((a, b) => order[a.i.status] - order[b.i.status] || a.p.name.localeCompare(b.p.name, 'tr'));
+  if (tab !== 'all') list = list.filter(x => x.i.status === tab);
+  if (cat !== 'all') list = list.filter(x => x.p.category === cat);
 
-  if (currentTab === 'danger') list = list.filter(p => getStatus(p) === 'danger');
-  else if (currentTab === 'warn') list = list.filter(p => getStatus(p) === 'warn');
-  else if (currentTab === 'ok') list = list.filter(p => getStatus(p) === 'ok');
+  $('s-total').textContent = all.length;
+  $('s-warn').textContent = all.filter(x => x.i.status === 'warn').length;
+  $('s-out').textContent = all.filter(x => x.i.status === 'danger').length;
 
-  if (currentCat !== 'all') list = list.filter(p => p.category === currentCat);
-
-  updateSummary();
-
+  const grid = $('grid');
+  grid.className = 'grid' + (listView ? ' list' : '');
   if (!list.length) {
-    grid.innerHTML = `<div class="empty"><div class="empty-icon">📦</div>${
-      Object.keys(products).length ? 'Bu filtrede ürün yok.' : 'Henüz ürün eklenmedi.<br><small>"Ürün Ekle" ile başlayın.</small>'
-    }</div>`;
+    grid.innerHTML = `<div class="empty"><div class="big">📦</div>${all.length ? 'Bu filtrede ürün yok.' : 'Henüz ürün eklenmedi.<br><small>"Ürün Ekle" ile başlayın.</small>'}</div>`;
     return;
   }
-
-  grid.innerHTML = list.map(p => {
-    const status = getStatus(p);
-    const stock = calcStock(p);
-    const dl = calcDaysLeft(p);
-    const rate = calcDailyRate(p);
-
-    // Stok için maksimum referans: son alım miktarı
-    const lastPurchaseQty = p.purchases
-      ? Object.values(p.purchases).sort((a,b) => b.date > a.date ? 1 : -1)[0]?.qty || 1
-      : 1;
-    const pct = Math.min(1, stock / Math.max(stock, lastPurchaseQty));
-
-    const stockText = p.unit ? `${stock} ${p.unit}` : `${stock} adet`;
-    const endDate = calcEndDate(p);
-    const daysText = dl !== null ? (dl <= 0 ? 'Bitti!' : endDate) : '—';
-    const rateText = rate !== null
-      ? `${rate < 1 ? (1/rate).toFixed(1) + ' günde 1' : rate.toFixed(2) + '/gün'} ${p.unit || 'adet'}`
-      : 'veri yok';
-
-    return `<div class="card" onclick="openDetail('${p.id}')">
-      <div class="card-emoji">${CATS[p.category]||'📦'}</div>
-      <div class="card-name" title="${p.name}">${p.name}</div>
-      <div class="card-cat">${p.category}</div>
-      ${badgeHtml(status)}
-      <div class="card-qty-bar">
-        <div style="display:flex;justify-content:space-between;font-size:12px">
-          <span style="color:#888780">Stok</span>
-          <span style="font-weight:600;color:#1C1C1A">${stockText}</span>
-        </div>
-        <div class="qty-bar-bg"><div class="qty-bar-fill" style="width:${(pct*100).toFixed(0)}%;background:${barColor(pct)}"></div></div>
-      </div>
-      <div class="card-stats">Tahmini: <span>${daysText}</span></div>
-      <div class="card-stats">Hız: <span>${rateText}</span></div>
-      <div class="list-meta">
-        <span class="list-stock">${stockText}</span>
-        <span class="list-days">${daysText}</span>
-        <span class="list-badge ${status==='ok'?'badge-ok':status==='warn'?'badge-warn':status==='danger'?'badge-danger':'badge-nodata'}">${status==='ok'?'✓':status==='warn'?'⚡':status==='danger'?'⚠':'?'}</span>
-      </div>
-    </div>`;
-  }).join('');
+  grid.innerHTML = list.map(({ p, id, i }) => listView ? rowHtml(p, id, i) : cardHtml(p, id, i)).join('');
 }
 
-function updateSummary() {
-  const all = Object.values(products);
-  document.getElementById('s-total').textContent = all.length;
-  document.getElementById('s-warn').textContent = all.filter(p => getStatus(p) === 'warn').length;
-  document.getElementById('s-out').textContent = all.filter(p => getStatus(p) === 'danger').length;
+function cardHtml(p, id, i) {
+  const last = Object.values(p.purchases || {}).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  const ref = Math.max(i.stock, last ? Number(last.qty) || 1 : 1);
+  const pct = Math.min(1, i.stock / ref);
+  return `<div class="card" data-id="${id}">
+    <div class="card-emoji">${CATS[p.category] || '📦'}</div>
+    <div class="card-name">${esc(p.name)}</div>
+    <div class="card-cat">${esc(p.category)}</div>
+    ${badge(i.status)}
+    <div class="qty-row"><span>Stok</span><b>${esc(stockText(p, i))}</b></div>
+    <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(pct * 100)}%;background:${barColor(pct)}"></div></div>
+    <div class="card-stats">Tahmini: <b>${esc(endText(i))}</b></div>
+    <div class="card-stats">Hız: <b>${esc(rateText(p, i))}</b></div>
+  </div>`;
 }
 
-let currentCat = 'all';
-function setTab(t, el) {
-  currentTab = t;
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  renderGrid();
+function rowHtml(p, id, i) {
+  const [cls, sym] = DOTS[i.status];
+  return `<div class="row" data-id="${id}">
+    <span class="emoji">${CATS[p.category] || '📦'}</span>
+    <span class="name">${esc(p.name)}</span>
+    <span class="stock">${esc(stockText(p, i))}</span>
+    <span class="when">${esc(endText(i))}</span>
+    <span class="dot ${cls}">${sym}</span>
+  </div>`;
 }
 
-function setCat(cat, el) {
-  currentCat = cat;
-  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  renderGrid();
+// ── Pencere ──────────────────────────────────────────────────
+function openModal(html) {
+  $('modal').innerHTML = html;
+  $('modal-bg').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
 }
-
-function renderCatFilters() {
-  const container = document.getElementById('cat-filters');
-  if (!container) return;
-  const cats = ['all', ...Object.keys(CATS)];
-  container.innerHTML = cats.map(c => {
-    const label = c === 'all' ? 'Tümü' : (CATS[c] + ' ' + c);
-    const active = c === currentCat ? ' active' : '';
-    return `<button class="cat-chip${active}" onclick="setCat('${c}',this)">${label}</button>`;
-  }).join('');
+function closeModal() {
+  $('modal-bg').style.display = 'none';
+  document.body.style.overflow = '';
 }
+const fail = e => { alert('Kaydedilemedi: ' + (e && e.message ? e.message : e)); sync('err', 'Hata'); };
 
-
-
-// ── Ürün Ekle ────────────────────────────────────────────────
+// ── Ürün ekle ────────────────────────────────────────────────
 function openAdd() {
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header">
-      <h2>Yeni Ürün Ekle</h2>
-      <button class="close-btn" onclick="closeModal()">×</button>
-    </div>
+  openModal(`
+    <div class="modal-head"><h2>Yeni Ürün Ekle</h2><button class="x" data-act="close">×</button></div>
     <div class="modal-body">
-    <div class="form-group">
-      <label>Ürün adı</label>
-      <input id="f-name" placeholder="Örn: Çay, Deterjan, Tuvalet Kağıdı…" />
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>Kategori</label>
-        <select id="f-cat">${Object.keys(CATS).map(c=>`<option>${c}</option>`).join('')}</select>
+      <div class="field"><label>Ürün adı</label><input id="f-name" placeholder="Örn: Çay, Deterjan, Tuvalet Kağıdı…" autocomplete="off"></div>
+      <div class="field-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>Kategori</label><select id="f-cat">${Object.keys(CATS).map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+        <div class="field"><label>Birim</label><select id="f-unit"><option value="">— birimsiz —</option>${UNITS.map(u => `<option>${u}</option>`).join('')}</select></div>
       </div>
-      <div class="form-group">
-        <label>Birim</label>
-        <select id="f-unit">
-          <option value="">— birimsiz —</option>
-          ${UNITS.map(u=>`<option>${u}</option>`).join('')}
-        </select>
+      <div class="box">
+        <div class="box-title">İlk alım <i>(opsiyonel)</i></div>
+        <div class="field" style="margin-bottom:10px"><label>Tarih</label><input id="f-date" type="date" value="${today()}"></div>
+        <div class="field" style="margin-bottom:0"><label>Miktar</label><input id="f-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
       </div>
+      <div class="hint">Şu an stokta yoksa miktarı boş bırak, ürün "Bitti" olarak eklenir.</div>
     </div>
-    <div style="background:#F7F6F2;border-radius:10px;padding:1rem;margin-bottom:0.5rem">
-      <div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:10px">İlk alım <span style="color:#B4B2A9;font-weight:400">(opsiyonel)</span></div>
-      <div class="form-row">
-        <div class="form-group" style="margin-bottom:0">
-          <label>Tarih</label>
-          <input id="f-date" type="date" value="${today()}" />
-        </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label>Miktar</label>
-          <input id="f-qty" type="number" min="0.1" step="0.1" value="" placeholder="0" />
-        </div>
-      </div>
-    </div>
-    <div style="font-size:12px;color:#888780;margin-bottom:1rem">Stokta yoksa tarihi ve miktarı boş bırakabilirsin.</div>
-    </div>
-    <div class="modal-actions" style="padding-top:0.75rem;border-top:1px solid #E8E7E2;flex-shrink:0">
-      <button class="btn" onclick="closeModal()">İptal</button>
-      <button class="btn primary" onclick="addProduct()">Kaydet</button>
-    </div>`;
-  document.getElementById('modal-bg').style.display = 'flex'; document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('f-name').focus(), 50);
+    <div class="actions"><button class="btn" data-act="close">İptal</button><button class="btn primary" data-act="add">Kaydet</button></div>`);
+  setTimeout(() => $('f-name').focus(), 50);
 }
 
 function addProduct() {
-  const name = document.getElementById('f-name').value.trim();
+  const name = $('f-name').value.trim();
   if (!name) { alert('Lütfen ürün adı girin.'); return; }
-  try {
-    const unit = document.getElementById('f-unit').value || null;
-    const date = document.getElementById('f-date').value;
-    const qty = parseNum(document.getElementById('f-qty').value);
-    const category = document.getElementById('f-cat').value;
+  const unit = $('f-unit').value || null;
+  const category = $('f-cat').value;
+  const date = $('f-date').value;
+  const qty = num($('f-qty').value);
+  const hasBuy = date && qty && qty > 0;
 
-    // Aynı isim + aynı birim → mevcut karta alım ekle
-    const nameLower = name.toLowerCase();
-    const existing = Object.values(products).find(p =>
-      p.name.toLowerCase() === nameLower && (p.unit || null) === unit
-    );
-
-    if (existing) {
-      if (date && qty) {
-        const pk = ref.child(existing.id).child('purchases').push().key;
-        sync('loading', 'Alım ekleniyor...');
-        db.ref(`products2/${existing.id}/purchases/${pk}`).set({ date, qty })
-          .then(() => closeModal()).catch(e => alert('Hata: ' + e.message));
-      } else {
-        alert(`"${existing.name}" zaten listede var. Alım miktarı girmeden eklenemez.`);
-      }
-      return;
-    }
-
-    const id = uid();
-    const p = { id, name, category, unit: unit || null, purchases: {}, consumption: {} };
-    if (date && qty) {
-      const pk = ref.child(id).child('purchases').push().key;
-      p.purchases[pk] = { date, qty };
-    }
-    sync('loading', 'Kaydediliyor...');
-    ref.child(id).set(p).then(() => closeModal()).catch(e => alert('Hata: ' + e.message));
-  } catch(e) { alert('Hata: ' + e.message); }
+  // Aynı isim + aynı birim → mevcut karta alım ekle
+  const found = Object.entries(products).find(([, p]) => trLower(p.name) === trLower(name) && (p.unit || null) === unit);
+  if (found) {
+    if (!hasBuy) { alert('"' + found[1].name + '" zaten listede. Alım eklemek için tarih ve miktar girin.'); return; }
+    sync('loading', 'Alım ekleniyor...');
+    db.ref(ROOT + '/' + found[0] + '/purchases/' + newKey()).set({ date, qty }).then(closeModal).catch(fail);
+    return;
+  }
+  const p = { name, category, unit };
+  if (hasBuy) p.purchases = { [newKey()]: { date, qty } };
+  sync('loading', 'Kaydediliyor...');
+  db.ref(ROOT + '/' + newKey()).set(p).then(closeModal).catch(fail);
 }
 
-// ── Ürün Detay ───────────────────────────────────────────────
+// ── Ürün detayı ──────────────────────────────────────────────
 function openDetail(id) {
-  const p = { ...products[id], id };
-  if (!p.name) return;
+  const p = products[id];
+  if (!p) return;
+  const i = infoOf(p);
+  const u = unitOf(p);
 
-  const status = getStatus(p);
-  const stock = calcStock(p);
-  const dl = calcDaysLeft(p);
-  const rate = calcDailyRate(p);
-  const unit = p.unit || 'adet';
+  const events = []
+    .concat(Object.entries(p.purchases || {}).map(([k, x]) => ({ k, date: x.date, qty: x.qty, buy: true })))
+    .concat(Object.entries(p.consumption || {}).map(([k, x]) => ({ k, date: x.date, qty: x.qty, buy: false })))
+    .sort((a, b) => a.date !== b.date ? (a.date < b.date ? 1 : -1) : (a.k < b.k ? 1 : -1));
+  const history = events.length ? events.map(e => `
+    <div class="hist">
+      <span class="d">${e.buy ? '🛒' : '📉'} ${fmtDate(e.date)}</span>
+      <span class="q" style="color:${e.buy ? '#3B6D11' : '#A32D2D'}">${e.buy ? '+' : '−'}${esc(e.qty)} ${esc(u)}</span>
+      <span class="del" data-act="${e.buy ? 'del-buy' : 'del-use'}" data-id="${id}" data-key="${e.k}">×</span>
+    </div>`).join('') : '<div class="none">Henüz kayıt yok</div>';
 
-  const stockText = `${stock} ${unit}`;
-  const endDate = calcEndDate(p);
-  const daysText = dl !== null ? (dl <= 0 ? 'Tükenmiş' : endDate) : '—';
-  const rateText = rate !== null
-    ? `${rate < 1 ? (1/rate).toFixed(1) + ' günde 1 ' + unit : rate.toFixed(2) + ' ' + unit + '/gün'}`
-    : '—';
-
-  // Alım geçmişi
-  const purchases = p.purchases ? Object.entries(p.purchases).sort((a,b) => b[1].date > a[1].date ? 1:-1) : [];
-  const purchaseHtml = purchases.length
-    ? purchases.map(([k, x]) => `
-        <div class="purchase-item">
-          <span style="color:#5F5E5A">🛒 ${formatDate(x.date)}</span>
-          <span style="font-weight:600">+${x.qty} ${unit}</span>
-          <span class="log-del" onclick="deletePurchase('${id}','${k}')">×</span>
-        </div>`).join('')
-    : '<div style="font-size:12px;color:#B4B2A9;padding:4px 0">Alım kaydı yok</div>';
-
-  // Tüketim günlüğü
-  const logs = p.consumption ? Object.entries(p.consumption).sort((a,b) => b[1].date > a[1].date ? 1:-1) : [];
-  const logHtml = logs.length
-    ? logs.map(([k, x]) => `
-        <div class="log-item">
-          <span class="log-date">${formatDate(x.date)}</span>
-          <span class="log-qty">−${x.qty} ${unit}</span>
-          <span class="log-del" onclick="deleteLog('${id}','${k}')">×</span>
-        </div>`).join('')
-    : '<div style="font-size:12px;color:#B4B2A9;padding:4px 0">Tüketim kaydı yok</div>';
-
-  // Birleşik geçmiş: alımlar + tüketimler, tarihe göre sıralı
-  const allEvents = [
-    ...purchases.map(([k, x]) => ({ date: x.date, qty: x.qty, type: 'buy', key: k })),
-    ...logs.map(([k, x]) => ({ date: x.date, qty: x.qty, type: 'use', key: k }))
-  ].sort((a, b) => {
-    if (b.date !== a.date) return b.date > a.date ? 1 : -1;
-    return b.key > a.key ? 1 : -1; // aynı tarihte: son eklenen üste
-  });
-
-  const combinedHistoryHtml = allEvents.length
-    ? allEvents.map(e => e.type === 'buy'
-        ? `<div class="log-item">
-            <span class="log-date">🛒 ${formatDate(e.date)}</span>
-            <span class="log-qty" style="color:#3B6D11">+${e.qty} ${unit}</span>
-            <span class="log-del" onclick="deletePurchase('${id}','${e.key}')">×</span>
-           </div>`
-        : `<div class="log-item">
-            <span class="log-date">📉 ${formatDate(e.date)}</span>
-            <span class="log-qty" style="color:#A32D2D">−${e.qty} ${unit}</span>
-            <span class="log-del" onclick="deleteLog('${id}','${e.key}')">×</span>
-           </div>`
-      ).join('')
-    : '<div style="font-size:12px;color:#B4B2A9;padding:8px 0">Henüz kayıt yok</div>';
-
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header">
+  openModal(`
+    <div class="modal-head">
       <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:28px">${CATS[p.category]||'📦'}</span>
-        <div><h2>${p.name}</h2><div style="font-size:12px;color:#888780">${p.category}${p.unit ? ' · ' + p.unit : ''}</div></div>
+        <span style="font-size:28px">${CATS[p.category] || '📦'}</span>
+        <div><h2>${esc(p.name)}</h2><div class="sub">${esc(p.category)}${p.unit ? ' · ' + esc(p.unit) : ''}</div></div>
       </div>
-      <button class="close-btn" onclick="closeModal()">×</button>
+      <button class="x" data-act="close">×</button>
     </div>
     <div class="modal-body">
-    ${badgeHtml(status)}
-
-    <div class="info-box">
-      <div class="info-row"><span class="lbl">Mevcut stok</span><span class="val">${stockText}</span></div>
-      <div class="info-row"><span class="lbl">Tahmini bitiş</span><span class="val">${daysText}</span></div>
-      <div class="info-row"><span class="lbl">Tüketim hızı</span><span class="val">${rateText}</span></div>
-    </div>
-
-    <div class="detail-tabs">
-      <button class="detail-tab active" id="dtab-main" onclick="switchDetailTab2('main',this)">📋 Özet</button>
-      <button class="detail-tab" id="dtab-history" onclick="switchDetailTab2('history',this)">📅 Geçmiş</button>
-    </div>
-    <div id="dpanel-main" class="detail-panel active">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;overflow:hidden">
-
-        <div style="background:#F7F6F2;border-radius:10px;padding:10px">
-          <div style="font-size:10px;font-weight:600;color:#A32D2D;letter-spacing:0.05em;margin-bottom:8px">TÜKETİM</div>
-          <div style="margin-bottom:8px">
-            <div style="font-size:10px;color:#5F5E5A;margin-bottom:3px">Tarih</div>
-            <input id="c-date" type="date" value="${today()}" style="width:100%;padding:4px 4px;font-size:11px;border:1px solid #D3D1C7;border-radius:7px;background:#fff;color:#1C1C1A;outline:none;margin-bottom:6px;overflow:hidden;min-width:0"/>
-            <div style="font-size:10px;color:#5F5E5A;margin-bottom:3px">Miktar</div>
-            <input id="c-qty" type="number" min="0.1" step="0.1" value="" placeholder="0" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #D3D1C7;border-radius:7px;background:#fff;color:#1C1C1A;outline:none"/>
-          </div>
-          <button onclick="addConsumption('${id}')" style="width:100%;padding:7px;font-size:12px;font-weight:600;border:none;border-radius:7px;background:#A32D2D;color:#fff;cursor:pointer">− Tüketim</button>
-        </div>
-
-        <div style="background:#F7F6F2;border-radius:10px;padding:10px">
-          <div style="font-size:10px;font-weight:600;color:#3B6D11;letter-spacing:0.05em;margin-bottom:8px">ALIM</div>
-          <div style="margin-bottom:8px">
-            <div style="font-size:10px;color:#5F5E5A;margin-bottom:3px">Tarih</div>
-            <input id="b-date" type="date" value="${today()}" style="width:100%;padding:4px 4px;font-size:11px;border:1px solid #D3D1C7;border-radius:7px;background:#fff;color:#1C1C1A;outline:none;margin-bottom:6px;overflow:hidden;min-width:0"/>
-            <div style="font-size:10px;color:#5F5E5A;margin-bottom:3px">Miktar</div>
-            <input id="b-qty" type="number" min="0.1" step="0.1" value="" placeholder="0" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #D3D1C7;border-radius:7px;background:#fff;color:#1C1C1A;outline:none"/>
-          </div>
-          <button onclick="addPurchase('${id}')" style="width:100%;padding:7px;font-size:12px;font-weight:600;border:none;border-radius:7px;background:#3B6D11;color:#fff;cursor:pointer">+ Alım</button>
-        </div>
-
+      ${badge(i.status)}
+      <div class="info">
+        <div><span>Mevcut stok</span><b>${esc(stockText(p, i))}</b></div>
+        <div><span>Tahmini bitiş</span><b>${esc(endText(i))}</b></div>
+        <div><span>Tüketim hızı</span><b>${esc(rateText(p, i))}</b></div>
       </div>
+      <div class="dtabs">
+        <button class="dtab active" data-panel="main">📋 Özet</button>
+        <button class="dtab" data-panel="history">📅 Geçmiş</button>
+      </div>
+      <div class="panel active" id="panel-main">
+        <div class="two">
+          <div class="mini">
+            <h4 style="color:#A32D2D">TÜKETİM</h4>
+            <label>Tarih</label><input id="c-date" type="date" value="${today()}">
+            <label>Miktar</label><input id="c-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+            <button style="background:#A32D2D" data-act="use" data-id="${id}">− Tüketim</button>
+          </div>
+          <div class="mini">
+            <h4 style="color:#3B6D11">ALIM</h4>
+            <label>Tarih</label><input id="b-date" type="date" value="${today()}">
+            <label>Miktar</label><input id="b-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+            <button style="background:#3B6D11" data-act="buy" data-id="${id}">+ Alım</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="panel-history">${history}</div>
     </div>
-    <div id="dpanel-history" class="detail-panel">
-      ${combinedHistoryHtml}
-    </div>
-
-    </div>
-    <div class="modal-actions" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #E8E7E2;flex-shrink:0">
-      <button class="btn danger" onclick="deleteProduct('${id}')">Sil</button>
-      <button class="btn" onclick="openEdit('${id}')">Düzenle</button>
-      <button class="btn primary" onclick="closeModal()">Kapat</button>
-    </div>`;
-  document.getElementById('modal-bg').style.display = 'flex'; document.body.style.overflow = 'hidden';
+    <div class="actions">
+      <button class="btn danger" data-act="delete" data-id="${id}">Sil</button>
+      <button class="btn" data-act="edit" data-id="${id}">Düzenle</button>
+      <button class="btn primary" data-act="close">Kapat</button>
+    </div>`);
 }
 
-function addConsumption(id) {
-  const date = document.getElementById('c-date').value;
-  const qty = parseNum(document.getElementById('c-qty').value);
-  if (!date || !qty) { alert('Tarih ve miktar gerekli.'); return; }
-  const k = ref.child(id).child('consumption').push().key;
+function addEntry(id, kind) {
+  const pre = kind === 'use' ? 'c' : 'b';
+  const date = $(pre + '-date').value;
+  const qty = num($(pre + '-qty').value);
+  if (!date || !qty || qty <= 0) { alert('Tarih ve miktar gerekli.'); return; }
+  const path = ROOT + '/' + id + '/' + (kind === 'use' ? 'consumption' : 'purchases') + '/' + newKey();
   sync('loading', 'Kaydediliyor...');
-  db.ref(`products2/${id}/consumption/${k}`).set({ date, qty }).then(() => openDetail(id));
+  db.ref(path).set({ date, qty }).then(() => openDetail(id)).catch(fail);
 }
 
-function addPurchase(id) {
-  const date = document.getElementById('b-date').value;
-  const qty = parseNum(document.getElementById('b-qty').value);
-  if (!date || !qty) { alert('Tarih ve miktar gerekli.'); return; }
-  const k = ref.child(id).child('purchases').push().key;
-  sync('loading', 'Kaydediliyor...');
-  db.ref(`products2/${id}/purchases/${k}`).set({ date, qty }).then(() => openDetail(id));
-}
-
-function deleteLog(id, k) {
+function delEntry(id, kind, key) {
   if (!confirm('Bu kayıt silinsin mi?')) return;
-  db.ref(`products2/${id}/consumption/${k}`).remove().then(() => openDetail(id));
+  sync('loading', 'Siliniyor...');
+  db.ref(ROOT + '/' + id + '/' + (kind === 'use' ? 'consumption' : 'purchases') + '/' + key).remove().then(() => openDetail(id)).catch(fail);
 }
 
-function deletePurchase(id, k) {
-  if (!confirm('Bu alım kaydı silinsin mi?')) return;
-  db.ref(`products2/${id}/purchases/${k}`).remove().then(() => openDetail(id));
-}
-
-// ── Düzenle ──────────────────────────────────────────────────
+// ── Düzenle / sil ────────────────────────────────────────────
 function openEdit(id) {
   const p = products[id];
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header">
-      <h2>Ürünü Düzenle</h2>
-      <button class="close-btn" onclick="closeModal()">×</button>
-    </div>
+  openModal(`
+    <div class="modal-head"><h2>Ürünü Düzenle</h2><button class="x" data-act="close">×</button></div>
     <div class="modal-body">
-    <div class="form-group"><label>Ürün adı</label><input id="e-name" value="${p.name}" /></div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>Kategori</label>
-        <select id="e-cat">${Object.keys(CATS).map(c=>`<option${c===p.category?' selected':''}>${c}</option>`).join('')}</select>
-      </div>
-      <div class="form-group">
-        <label>Birim</label>
-        <select id="e-unit">
-          <option value=""${!p.unit?' selected':''}>— birimsiz —</option>
-          ${UNITS.map(u=>`<option${u===p.unit?' selected':''}>${u}</option>`).join('')}
-        </select>
-      </div>
+      <div class="field"><label>Ürün adı</label><input id="e-name" value="${esc(p.name)}"></div>
+      <div class="field"><label>Kategori</label><select id="e-cat">${Object.keys(CATS).map(c => `<option${c === p.category ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+      <div class="field"><label>Birim</label><select id="e-unit"><option value=""${p.unit ? '' : ' selected'}>— birimsiz —</option>${UNITS.map(u => `<option${u === p.unit ? ' selected' : ''}>${u}</option>`).join('')}</select></div>
     </div>
-    </div>
-    <div class="modal-actions" style="padding-top:0.75rem;border-top:1px solid #E8E7E2;flex-shrink:0">
-      <button class="btn" onclick="openDetail('${id}')">Geri</button>
-      <button class="btn primary" onclick="saveEdit('${id}')">Kaydet</button>
-    </div>`;
+    <div class="actions"><button class="btn" data-act="detail" data-id="${id}">Geri</button><button class="btn primary" data-act="save" data-id="${id}">Kaydet</button></div>`);
 }
 
 function saveEdit(id) {
-  const name = document.getElementById('e-name').value.trim();
-  if (!name) { alert('İsim boş olamaz.'); return; }
+  const name = $('e-name').value.trim();
+  if (!name) { alert('Ürün adı boş olamaz.'); return; }
   sync('loading', 'Kaydediliyor...');
   db.ref().update({
-    [`products2/${id}/name`]: name,
-    [`products2/${id}/category`]: document.getElementById('e-cat').value,
-    [`products2/${id}/unit`]: document.getElementById('e-unit').value || null
-  }).then(() => closeModal());
+    [ROOT + '/' + id + '/name']: name,
+    [ROOT + '/' + id + '/category']: $('e-cat').value,
+    [ROOT + '/' + id + '/unit']: $('e-unit').value || null
+  }).then(closeModal).catch(fail);
 }
 
-// ── Sil ──────────────────────────────────────────────────────
 function deleteProduct(id) {
-  if (!confirm('Bu ürün silinsin mi?')) return;
+  if (!confirm('Bu ürün ve tüm kayıtları silinsin mi?')) return;
   sync('loading', 'Siliniyor...');
-  ref.child(id).remove().then(() => closeModal());
+  db.ref(ROOT + '/' + id).remove().then(closeModal).catch(fail);
 }
 
-let listView = false;
+// ── Olaylar ──────────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-tab],[data-cat],[data-panel],.card,.row');
+  if (!t) { if (e.target === $('modal-bg')) closeModal(); return; }
+  const d = t.dataset;
+  if (d.tab) { tab = d.tab; renderFilters(); render(); return; }
+  if (d.cat) { cat = d.cat; renderFilters(); render(); return; }
+  if (d.panel) {
+    document.querySelectorAll('.dtab').forEach(b => b.classList.toggle('active', b === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + d.panel));
+    return;
+  }
+  if (d.act) {
+    ({
+      close: closeModal, add: addProduct,
+      use: () => addEntry(d.id, 'use'), buy: () => addEntry(d.id, 'buy'),
+      'del-use': () => delEntry(d.id, 'use', d.key), 'del-buy': () => delEntry(d.id, 'buy', d.key),
+      edit: () => openEdit(d.id), save: () => saveEdit(d.id), detail: () => openDetail(d.id),
+      delete: () => deleteProduct(d.id)
+    })[d.act]();
+    return;
+  }
+  if (d.id) openDetail(d.id);
+});
 
-function toggleListView(btn) {
+$('add-btn').onclick = openAdd;
+$('view-btn').onclick = () => {
   listView = !listView;
-  btn.textContent = listView ? '▦' : '⊞';
-  btn.title = listView ? 'Grid görünüm' : 'Liste görünüm';
-  const grid = document.getElementById('product-grid');
-  if (grid) grid.classList.toggle('list-view', listView);
-}
+  try { localStorage.setItem('evstok_view', listView ? 'list' : 'grid'); } catch (e) {}
+  renderFilters(); render();
+};
 
-function switchDetailTab2(panel, el) {
-  ['main','history'].forEach(p => {
-    const el2 = document.getElementById('dpanel-' + p);
-    if (el2) el2.classList.remove('active');
+// ── Giriş / veri dinleme ─────────────────────────────────────
+const AUTH_ERR = {
+  'auth/invalid-credential': 'E-posta veya şifre hatalı.',
+  'auth/wrong-password': 'E-posta veya şifre hatalı.',
+  'auth/user-not-found': 'E-posta veya şifre hatalı.',
+  'auth/invalid-email': 'E-posta adresi geçersiz.',
+  'auth/too-many-requests': 'Çok fazla deneme. Biraz bekleyip tekrar dene.',
+  'auth/network-request-failed': 'İnternet bağlantısı yok.',
+  'auth/unauthorized-domain': 'Bu adres Firebase\'de yetkilendirilmemiş.',
+  'auth/operation-not-allowed': 'Firebase\'de E-posta/Şifre girişi açık değil.'
+};
+
+$('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  $('l-err').textContent = '';
+  $('l-btn').disabled = true;
+  auth.signInWithEmailAndPassword($('l-email').value.trim(), $('l-pass').value)
+    .catch(err => { $('l-err').textContent = AUTH_ERR[err.code] || ('Giriş yapılamadı (' + err.code + ')'); })
+    .then(() => { $('l-btn').disabled = false; });
+});
+$('signout').onclick = () => auth.signOut();
+
+function startListening() {
+  if (listening) return;
+  listening = true;
+  db.ref(ROOT).on('value', snap => {
+    products = snap.val() || {};
+    sync('ok', 'Senkronize');
+    render();
+  }, err => {
+    sync('err', err && /permission/i.test(err.message || '') ? 'Yetki yok' : 'Bağlantı hatası');
   });
-  const target = document.getElementById('dpanel-' + panel);
-  if (target) target.classList.add('active');
-  document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
+}
+function stopListening() {
+  if (listening) db.ref(ROOT).off();
+  listening = false;
+  products = {};
 }
 
-function closeModal() {
-  document.getElementById('modal-bg').style.display = 'none';
-  document.body.style.overflow = '';
-}
-document.getElementById('modal-bg').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeModal();
+auth.onAuthStateChanged(user => {
+  if (user) {
+    $('login').style.display = 'none';
+    $('app').style.display = 'block';
+    renderFilters(); render();
+    startListening();
+  } else {
+    stopListening();
+    closeModal();
+    $('app').style.display = 'none';
+    $('login').style.display = 'flex';
+    $('l-pass').value = '';
+  }
 });
 </script>
 </body>
